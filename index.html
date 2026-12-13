@@ -145,11 +145,14 @@ start:cat=>choose(cat),next:()=>advance(),answer:()=>{scores[turn]++;advance()},
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const el=id=>document.getElementById(id), status=el("mpStatus");
+// Public browser configuration only. Never put a secret/service-role key in this file.
+const SUPABASE_URL="https://pvusigcmcgtmxrvoowbk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_wYIq_YpDYFp8zrrQGS5lUg_bSEnbVbl";
 let client=null,channel=null,isHost=false,room="",connected=false,applying=false;
 const say=(m,k="")=>{status.textContent=m;status.className="mp-status"+(k?" "+k:"")};
-const cfg=()=>({url:el("sbUrl").value.trim().replace(/\/+$/,""),key:el("sbKey").value.trim()});
-function load(){try{const c=JSON.parse(localStorage.getItem("farfasha-supabase")||"{}");el("sbUrl").value=c.url||"";el("sbKey").value=c.key||""}catch{}}
-function save(){const c=cfg();if(!/^https:\/\/[\w.-]+\.supabase\.co$/.test(c.url)||!c.key){say("تأكد من رابط Supabase ومفتاح anon / publishable.","bad");return false}localStorage.setItem("farfasha-supabase",JSON.stringify(c));return true}
+const cfg=()=>({url:(el("sbUrl").value.trim()||SUPABASE_URL).replace(/\\/+$/,""),key:el("sbKey").value.trim()||SUPABASE_PUBLISHABLE_KEY});
+function load(){try{const c=JSON.parse(localStorage.getItem("farfasha-supabase")||"{}");el("sbUrl").value=c.url||SUPABASE_URL;el("sbKey").value=c.key||SUPABASE_PUBLISHABLE_KEY;localStorage.setItem("farfasha-supabase",JSON.stringify({url:el("sbUrl").value,key:el("sbKey").value}))}catch{el("sbUrl").value=SUPABASE_URL;el("sbKey").value=SUPABASE_PUBLISHABLE_KEY}}
+function save(){const c=cfg();if(!/^https:\/\/[\w.-]+\.supabase\.co$/.test(c.url)||!c.key){say("تأكد من رابط Supabase ومفتاح anon / publishable.","bad");return false}el("sbUrl").value=c.url;el("sbKey").value=c.key;localStorage.setItem("farfasha-supabase",JSON.stringify(c));return true}
 function makeClient(){if(!save())return null;const c=cfg();client=createClient(c.url,c.key,{realtime:{params:{eventsPerSecond:10}}});return client}
 function newCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(10));return [...b].map(x=>chars[x%chars.length]).join("")}
 function invite(){const u=new URL(location.href);u.searchParams.set("room",room);return u.toString()}
