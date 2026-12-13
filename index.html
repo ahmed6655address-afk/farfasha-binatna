@@ -1,59 +1,118 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff0f6">
-<title>فرفشة بيناتنا 💗</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211638">
+<title>فرفشة بيناتنا | ليلة ضحك ووناسة</title>
 <style>
-:root{--pink:#f45d91;--purple:#8065d8;--ink:#35283f;--muted:#807487;--line:#f1dfeb}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 8%,#ffdeeb 0,transparent 28%),radial-gradient(circle at 92% 25%,#e7e0ff 0,transparent 30%),#fff8fb}
-button{font:inherit;cursor:pointer;border:0}.wrap{width:min(850px,100%);margin:auto;padding:18px 16px 36px}.top{text-align:center;padding:20px 8px 12px}.spark{font-size:30px}.top h1{font-size:clamp(2rem,8vw,3.2rem);margin:7px 0;color:#e65389}.top p{color:var(--muted);margin:0}.card{background:#ffffffed;border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 40px #8e52701a;margin:15px 0;text-align:center}.face{font-size:56px}.prompt{font-size:clamp(1.25rem,4vw,1.7rem);font-weight:800;line-height:1.8;margin:14px 0}.sub{color:var(--muted);line-height:1.8}.hidden{display:none!important}.btn{border-radius:16px;padding:14px 18px;font-weight:800}.primary{background:linear-gradient(120deg,#f45d91,#ff91b3);color:white;box-shadow:0 7px 18px #f45d9140}.secondary{background:#f1edff;color:#6751b2}.wide{width:100%;margin-top:12px}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.mode{padding:17px 10px;border:1px solid var(--line);border-radius:17px;background:#fff;font-weight:800;color:var(--ink)}.mode span{display:block;font-size:25px;margin-bottom:5px}.mode:active,.choice:active{transform:scale(.98)}.bar{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem}.tag{background:#fff0f6;color:#d94d83;border-radius:99px;padding:7px 12px;font-weight:800}.question{min-height:140px;display:grid;place-items:center;padding:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.count{height:7px;background:#f3e8ef;border-radius:9px;overflow:hidden;margin:16px 0}.count div{height:100%;background:linear-gradient(90deg,#f45d91,#9b7be9);width:0;transition:width .2s}.result{background:#fff3f8;border-radius:16px;padding:14px;margin-top:14px;line-height:1.8}.footer{text-align:center;color:#a69baa;font-size:.82rem;padding:14px}.tiny{font-size:.85rem;color:var(--muted)}@media(max-width:430px){.wrap{padding:10px 12px 28px}.actions{grid-template-columns:1fr 1fr}.btn{padding:13px 9px}}
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Changa:wght@500;600;700;800&display=swap');
+:root{--bg:#171127;--panel:#241a38;--panel2:#2d2044;--pink:#ff76ad;--gold:#ffd58a;--mint:#8ce8d1;--text:#fff8ff;--muted:#c5b5d1;--line:#ffffff1c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:Almarai,system-ui,sans-serif;background:radial-gradient(ellipse at 12% 4%,#743d7b77,transparent 34%),radial-gradient(ellipse at 90% 30%,#3b5a7770,transparent 33%),linear-gradient(145deg,#171127,#211632 55%,#151329);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(85px);opacity:.17;pointer-events:none;z-index:-1}body:before{background:#ff5c9a;top:15%;left:-130px}body:after{background:#7e6cff;right:-140px;bottom:5%}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{width:min(1080px,100%);margin:auto;padding:22px 22px 45px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-family:Changa,sans-serif;font-size:1.15rem;font-weight:800}.brandmark{width:43px;height:43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#ff7ab2,#8e70ff);box-shadow:0 8px 30px #ed64a64c;font-size:23px}.pill{border:1px solid var(--line);background:#ffffff0b;color:var(--muted);border-radius:99px;padding:9px 14px;font-size:.82rem}
+.hero{text-align:center;padding:52px 10px 30px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border:1px solid #ff9cc344;background:#ff79ae12;color:#ffc1da;border-radius:99px;font-size:.84rem}.hero h1{font-family:Changa,sans-serif;font-size:clamp(2.6rem,8vw,5.2rem);line-height:1.15;margin:18px 0 8px;letter-spacing:-1px}.gradient{background:linear-gradient(90deg,#ff9bc4,#ffd58a,#b6a4ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:1.04rem;line-height:2;max-width:650px;margin:0 auto}.hero-icons{font-size:27px;letter-spacing:12px;margin-top:23px;filter:drop-shadow(0 5px 15px #ff7ab255)}
+.panel{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff0c,#ffffff05);border-radius:28px;padding:clamp(18px,4vw,30px);box-shadow:0 25px 80px #08051245;backdrop-filter:blur(16px)}.setup{max-width:850px;margin:0 auto}.section-head{text-align:center;margin-bottom:20px}.section-head h2{font-family:Changa,sans-serif;font-size:1.65rem;margin:0 0 5px}.section-head p{color:var(--muted);margin:0;line-height:1.8;font-size:.9rem}.names{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.field{background:#100d1d77;border:1px solid var(--line);border-radius:16px;padding:12px 15px;text-align:right;color:var(--text);width:100%;outline:none}.field:focus{border-color:#ff8fba}.field::placeholder{color:#a99ab6}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.category{position:relative;min-height:122px;text-align:right;border:1px solid var(--line);border-radius:20px;padding:15px;background:linear-gradient(145deg,#ffffff0e,#ffffff05);transition:.2s;overflow:hidden}.category:hover{transform:translateY(-4px);border-color:#ff9acb88;background:#ffffff12}.category .ico{font-size:27px;display:block;margin-bottom:9px}.category strong{display:block;font-size:.98rem}.category small{display:block;color:var(--muted);margin-top:5px;font-size:.75rem}.category:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;background:var(--glow,#ff8ab4);filter:blur(45px);opacity:.3;left:-25px;bottom:-40px}
+.btn{border-radius:15px;padding:13px 18px;font-weight:800;transition:.18s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(110deg,#ff6fa8,#b276ff);box-shadow:0 10px 26px #e75e9c40;color:white}.soft{background:#ffffff12;border:1px solid var(--line);color:var(--text)}.gold{background:linear-gradient(110deg,#ffd58a,#ffa86d);color:#3c2631}.start{display:flex;justify-content:center;margin-top:22px}.start .btn{min-width:220px}
+.hidden{display:none!important}.game{max-width:850px;margin:0 auto}.game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.game-label{display:flex;align-items:center;gap:9px;font-weight:800}.cat-icon{font-size:25px}.round{font-size:.82rem;color:var(--muted)}.progress{height:6px;background:#ffffff12;border-radius:99px;margin:18px 0 26px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#ff76ad,#ffd58a);transition:width .3s}
+.turn{text-align:center;color:var(--muted);font-size:.88rem}.turn b{color:#ffd58a}.question-card{margin:20px 0 17px;padding:clamp(25px,6vw,50px) 20px;text-align:center;border-radius:25px;border:1px solid #ffadd02c;background:radial-gradient(ellipse at 50% 0%,#ff83b31b,transparent 70%),#17112699;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center}.q-emoji{font-size:42px;margin-bottom:12px}.q-text{font-family:Changa,sans-serif;font-size:clamp(1.4rem,4vw,2.1rem);line-height:1.8;max-width:690px}.q-hint{color:var(--muted);font-size:.82rem;margin-top:14px}.game-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.game-actions .btn{padding:14px 9px}.bottom-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}.scoreline{display:flex;gap:9px;justify-content:center;margin-top:20px;flex-wrap:wrap}.score{border:1px solid var(--line);background:#ffffff09;border-radius:99px;padding:8px 13px;color:var(--muted);font-size:.82rem}.score b{color:var(--gold)}
+.joke-box{max-width:850px;margin:20px auto 0;display:flex;align-items:center;gap:15px;border:1px solid #ffd58a35;background:linear-gradient(100deg,#ffd58a12,#ff78ad0c);padding:17px 20px;border-radius:20px}.joke-box .emoji{font-size:30px}.joke-text{flex:1;line-height:1.8}.joke-text small{display:block;color:var(--gold);font-weight:800;margin-bottom:3px}
+.end{text-align:center;padding:30px 10px}.end .big{font-size:55px}.end h2{font-family:Changa,sans-serif}.end p{color:var(--muted);line-height:1.9}
+.footer{text-align:center;color:#9386a5;font-size:.78rem;margin-top:30px;line-height:2}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#fff;color:#35243d;border-radius:99px;box-shadow:0 8px 30px #0005;z-index:5;font-weight:800;animation:pop .2s}@keyframes pop{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:720px){.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:38px 5px 25px}.shell{padding:15px 13px 32px}.game-actions{grid-template-columns:1fr 1fr}.game-actions .btn:last-child{grid-column:span 2}.question-card{min-height:245px}.names{gap:8px}}
+@media(max-width:380px){.categories{gap:8px}.category{padding:12px;min-height:112px}.category strong{font-size:.9rem}.names{grid-template-columns:1fr}.game-actions{grid-template-columns:1fr 1fr}}
 </style></head>
-<body><main class="wrap">
-<header class="top"><div class="spark">🎈✨💗✨🎈</div><h1>فرفشة بيناتنا</h1><p>صراحة، أمنيات، اختيارات وضحك… اختاروا وخلّوا الجو يحلى 😄</p></header>
-<section class="card" id="home">
-<div class="face">🥰🎲</div><div class="prompt">جاهزين للعبة؟</div>
-<p class="sub">اختاروا نوع الجولة، جاوبوا بصراحة، ومسموح لأي حد يقول «تخطي» من غير إحراج 💗</p>
-<div class="modes">
-<button class="mode" data-mode="truth"><span>🤫</span>صراحة</button>
-<button class="mode" data-mode="wish"><span>🌠</span>أمنيات</button>
-<button class="mode" data-mode="fun"><span>😂</span>ضحك واختيارات</button>
-<button class="mode" data-mode="heart"><span>💞</span>بيناتنا</button>
+<body><main class="shell">
+<nav class="nav"><div class="brand"><span class="brandmark">🎉</span><span>فرفشة <span class="gradient">بيناتنا</span></span></div><span class="pill">مساحة للضحك والذكريات 💗</span></nav>
+<header class="hero"><div class="eyebrow">✨ سهرة خفيفة… وذكريات حلوة</div><h1>خلّوا <span class="gradient">الضحكة</span><br>تجمعكم!</h1><p>أسئلة تفتح مواضيع، صراحة من القلب، أمنيات للمستقبل، تحديات خفيفة ونكت بايخة… اختاروا جولتكم وخلي الباقي علينا 😄</p><div class="hero-icons">💗 🎲 😂 🌙</div></header>
+<section class="panel setup" id="setup">
+<div class="section-head"><h2>منو بيلعب الليلة؟ 👀</h2><p>اكتبوا أسماءكم، وبعدها اختاروا نوع الجولة. ما فيش إجابات غلط ولا إحراج — التخطي مسموح.</p></div>
+<div class="names"><input class="field" id="p1" maxlength="18" placeholder="اسم اللاعب الأول"><input class="field" id="p2" maxlength="18" placeholder="اسم اللاعب الثاني"></div>
+<div class="section-head"><h2>اختاروا أجواء الجولة</h2><p>كل قسم فيه مجموعة كبيرة ومتنوعة، والأسئلة تتخلط عشوائياً.</p></div>
+<div class="categories">
+<button class="category" data-cat="truth" style="--glow:#ff78b0"><span class="ico">🤫</span><strong>صراحة من القلب</strong><small>أسئلة صريحة ومحترمة</small></button>
+<button class="category" data-cat="heart" style="--glow:#ff6c9c"><span class="ico">💞</span><strong>بيناتنا</strong><small>مشاعر وذكريات ولحظات</small></button>
+<button class="category" data-cat="wish" style="--glow:#b49aff"><span class="ico">🌠</span><strong>أمنيات وأحلام</strong><small>خطط وأشياء نتمنوها</small></button>
+<button class="category" data-cat="would" style="--glow:#8adccf"><span class="ico">🤔</span><strong>لو خيروك؟</strong><small>اختيارات ومواقف خيالية</small></button>
+<button class="category" data-cat="fun" style="--glow:#ffd58a"><span class="ico">😂</span><strong>ضحك ومواقف</strong><small>أسئلة خفيفة ومضحكة</small></button>
+<button class="category" data-cat="challenge" style="--glow:#ff9b72"><span class="ico">🎭</span><strong>تحديات لطيفة</strong><small>تمثيل وتقليد ومهمات</small></button>
+<button class="category" data-cat="jokes" style="--glow:#ffe28d"><span class="ico">🤣</span><strong>ركن النكت</strong><small>نكت قصيرة وبايخة جداً</small></button>
+<button class="category" data-cat="mix" style="--glow:#a18cff"><span class="ico">🎲</span><strong>خلطة فرفشة</strong><small>من كل الأقسام عشوائي</small></button>
 </div>
-<p class="tiny">في كل قسم أسئلة كثيرة، وتطلعلكم أسئلة مختلفة كل مرة.</p>
+<div class="start"><button class="btn primary" id="startMix">🎲 ابدأوا سهرتكم</button></div>
 </section>
-<section class="card hidden" id="game">
-<div class="bar"><span class="tag" id="category">صراحة</span><span id="progress">1 / 15</span></div><div class="count"><div id="fill"></div></div>
-<div class="question"><div><div class="face" id="emoji">🤫</div><div class="prompt" id="question"></div></div></div>
-<div class="result hidden" id="note">🎤 خذوا وقتكم في الإجابة… والدور على الثاني بعدها!</div>
-<div class="actions"><button class="btn primary" id="next">السؤال التالي ➜</button><button class="btn secondary" id="reveal">🎲 سؤال عشوائي</button></div>
-<button class="btn secondary wide" id="homeBtn">تغيير القسم</button>
-<p class="tiny">مسموح التخطي دائماً — الهدف الوناسة مش الإحراج.</p>
+<section class="panel game hidden" id="game">
+<div class="game-top"><div class="game-label"><span class="cat-icon" id="catIcon">🤫</span><span id="catName">صراحة من القلب</span></div><span class="round" id="round">السؤال 1 من 15</span></div>
+<div class="progress"><div id="progressFill"></div></div>
+<div class="turn" id="turn">الدور على <b>اللاعب الأول</b></div>
+<div class="question-card"><div class="q-emoji" id="qEmoji">💭</div><div class="q-text" id="qText"></div><div class="q-hint" id="qHint">خذوا راحتكم… أهم شيء الوناسة 💗</div></div>
+<div class="game-actions"><button class="btn soft" id="skip">تخطي ⏭</button><button class="btn gold" id="answered">جاوبت! ⭐</button><button class="btn primary" id="next">السؤال اللي بعده ←</button></div>
+<div class="bottom-actions"><button class="btn soft" id="newJoke">🤣 عطونا نكتة</button><button class="btn soft" id="back">تغيير القسم ↩</button></div>
+<div class="scoreline"><span class="score" id="score1">⭐ اللاعب الأول: <b>0</b></span><span class="score" id="score2">⭐ اللاعب الثاني: <b>0</b></span></div>
 </section>
-<footer class="footer">لعبة خفيفة بيناتكم 💗 لا تسجيل ولا بيانات شخصية.</footer>
+<section class="joke-box hidden" id="jokeBox"><span class="emoji">🤣</span><div class="joke-text"><small>نكتة على السريع</small><span id="jokeText"></span></div><button class="btn soft" id="closeJoke">✕</button></section>
+<section class="panel end hidden" id="end"><div class="big">🎊💗🎊</div><h2>يا سلام على اللمة الحلوة!</h2><p>كملتوا الجولة، لكن الضحك ما يوقفش هنا. اختاروا قسم ثاني أو عاودوا الخلطة.</p><button class="btn primary" id="again">جولة جديدة 🎲</button> <button class="btn soft" id="endBack">الأقسام</button></section>
+<footer class="footer">صُنعت بحب عشان يومكم يكون ألطف 💗<br>لا تسجيل، لا حسابات، ولا حفظ لأي معلومات.</footer>
 </main>
 <script>
-const bank={
-truth:{name:"صراحة",emoji:"🤫",items:[
-"شن أكثر موقف محرج صارلك وما زلت تتذكره؟","شن أول انطباع خذيته عليّ؟","شن صفة فيك تتمنى الناس تفهمها صح؟","متى آخر مرة ضحكت من قلبك؟ وشن السبب؟","شن أكثر حاجة تخاف تخسرها؟","هل سبق وحكمت على شخص وطلعت غلطان؟","شن أجمل مجاملة سمعتها وما نسيتهاش؟","شن عادة غريبة تدير فيها وما حد يعرفها؟","لو تقدر تعتذر لشخص، من بيكون وشن بتقوله؟","شن أكثر حاجة ترفع ضغطك بسرعة؟","هل أنت من النوع اللي يسامح بسرعة ولا ياخذ وقت؟","شن كذبة بيضاء قلتها وورطتك؟","شن موقف تمنيت فيه الأرض تنشق وتبلعك؟","شن أكثر قرار فخور إنك خذيته؟","لو يومك يتحول لفيلم، شن عنوانه؟","شن حاجة بسيطة تفرحك مهما كان مزاجك؟","متى تحس روحك على طبيعتك 100%؟","شن أكثر شيء تتمنى تغيره في روتينك؟","هل تفضل تسمع الحقيقة حتى لو تزعل؟","شن سر صغير تقدر تحكيه توا؟"
+const data={
+truth:{name:"صراحة من القلب",icon:"🤫",emoji:"💬",items:[
+"شن أكثر صفة في شخصيتك تحبها وتتمنى ما تتغيرش؟","شن موقف خلاك تفهم قيمة شخص في حياتك؟","متى آخر مرة حسّيت بالفخر من نفسك؟","شن حاجة بسيطة تقدر تعدّل مزاجك في لحظة؟","شن أكثر درس تعلمته من تجربة صعبة؟","هل تفضل الصراحة المباشرة ولا الكلام اللطيف حتى لو ناقصه تفاصيل؟ وليش؟","شن أكثر عادة تتمنى تكتسبها؟","شن حاجة كنت تخاف منها واكتشفت إنها أسهل مما توقعت؟","شن أجمل ذكرى من أيام المدرسة؟","لو تقدر تشكر شخص واحد توا، من هو وعلى شن؟","شن الشيء اللي يخليك تثق في إنسان؟","شن تصرف صغير يزعجك أكثر من اللازم؟","هل أنت شخص يخطط لكل شيء ولا يحب المفاجآت؟","شن أكثر قرار صغير غيّر يومك للأحسن؟","شن موضوع تحب تتكلم فيه بالساعات؟","شن صفة تتمنى الناس تلاحظها فيك؟","متى تحب تقعد بروحك، ومتى تفضل اللمة؟","شن مجاملة سمعتها وفرحتك بجد؟","شن شيء كنت مقتنع به زمان وتغير رأيك فيه؟","لو يومك اليوم له تقييم من 10، كم تعطيه وشن ينقصه؟","شن أكثر شيء يعطيك إحساس بالأمان؟","شن حاجة ودك تتعلم تقول لها لا؟","شن موقف ضحكت فيه في وقت المفروض تكون جاد؟","شن أفضل نصيحة سمعتها وفعلاً نفعتك؟","لو تقدر توصف نفسك بثلاث كلمات، شن تختار؟"
 ]},
-wish:{name:"أمنيات",emoji:"🌠",items:[
-"لو عندك 3 أمنيات توا، شن أول أمنية؟","لو نسافروا لأي مكان بكرة، وين تختار؟","شن حلم من طفولتك ما زلت تبيه؟","لو عندك يوم كامل من غير مسؤوليات، كيف تقضيه؟","شن أمنية تتمنى تتحقق قبل نهاية السنة؟","لو تقدر تتعلم مهارة في يوم واحد، شن تختار؟","شن شكل البيت اللي تحلم تعيش فيه؟","لو جاك مبلغ كبير فجأة، أول حاجة تديرها شن هي؟","شن مدينة تتمنى تزورها مع شخص تحبه؟","لو تقدر ترجع لذكرى حلوة وتعيشها مرة ثانية، شن هي؟","شن مشروع نفسك تبدأه؟","لو عندك قدرة تغير حاجة واحدة في العالم، شن بتغير؟","شن هدية تتمنى تجيك من غير مناسبة؟","كيف تتخيل حياتك بعد خمس سنين؟","لو نخصصوا يوم مغامرة، شن النشاط اللي تختاره؟","شن أكثر أمنية تخص راحة بالك؟","لو تقدر تقابل شخصية مشهورة، من تختار؟","شن شيء ودك تجربه مرة واحدة على الأقل؟","لو تربح تذكرة سفر مفتوحة، أول وجهة وين؟","شن وعد تحب توعده لنفسك من اليوم؟"
+heart:{name:"بيناتنا",icon:"💞",emoji:"💗",items:[
+"شن أول شيء لفت انتباهك فيّ؟","شن ذكرى بيناتنا كل ما تتذكرها تبتسم؟","شن تصرف بسيط يخليك تحس إنك مهم عندي؟","شن أكثر نشاط تحب نديروه مع بعض؟","لو نطلعوا مشوار من غير تخطيط، وين تحب نمشوا؟","شن أغنية تحسها تشبه أجواءنا؟","شن لقب دلع مضحك ممكن تطلقه عليّ؟","شن أكثر موقف ضحكنا فيه لدرجة ما قدرناش نوقفوا؟","شن حاجة جديدة ودك نجربوها سوا؟","كيف نقدر نخلي يومك الصعب أخف؟","شن أكلة تحب نطلبوها ونقعدوا ناكلوا وندردشوا؟","شن أجمل مجاملة ممكن تسمعها مني؟","لو نخططوا ليوم مثالي، شن أول ثلاث حاجات نديروها؟","شن مكان تتمنى نزوروه مع بعض؟","شن عادة حلوة تحب تكون بيناتنا؟","شن أكثر شيء يخليك مرتاح وانت تحكي معاي؟","لو بنصنعوا ذكرى جديدة الأسبوع هذا، شن تقترح؟","شن موقف حسّيت فيه إني فهمتك من غير ما تشرح؟","شن رسالة قصيرة تحب توصلك مني وقت تكون متضايق؟","شن أكثر شيء تحبه في جلساتنا؟","لو علاقتنا فيلم كوميدي، شن بيكون اسمه؟","شن تحدي بسيط نقدروا نلتزموا به أسبوع مع بعض؟","قول حاجة حلوة في الشخص اللي قدامك، من غير تفكير طويل.","شن أكثر تفصيل صغير تتذكره عن أول لقاء أو أول حديث؟","شن الشيء اللي تتمنى نضحكوا عليه أكثر؟"
 ]},
-fun:{name:"ضحك واختيارات",emoji:"😂",items:[
-"لو كنت أكلة ليبية، شن بتكون؟ وليش؟","تختار تعيش أسبوع من غير هاتف ولا أسبوع من غير حلويات؟","لو مخك يطلع إشعار توا، شن مكتوب فيه؟","شن أغرب اسم ممكن تسمي به قطة؟","لو تصير مشهور، شن السبب المضحك اللي بيخليك مشهور؟","تختار تقرأ أفكار الناس ولا تختفي وقت ما تبي؟","لو صوتك يصير صوت شخصية كرتونية، من تختار؟","شن أكثر كلمة تقولها كل يوم؟","لو عندك مطعم، شن الاسم الغريب اللي تعطيهوله؟","تقدر تعيش يوم كامل وأنت تتكلم بالغناوي؟","لو البطريق يرن عليك، شن تتوقع يبي؟","شن أسوأ عذر ممكن تقوله لو تأخرت؟","تختار شعر أخضر أسبوع ولا حواجب زرق؟","لو حياتك مسلسل، شن نوعه: كوميدي ولا أكشن ولا دراما؟","قلّد طريقة مشية روبوت لمدة 10 ثواني 🤖","اخترع إعلان لملعقة كأنها أغلى اختراع!","احكي نكتة حتى لو بايخة… ممنوع تضحك قبلنا 😂","لو عندك لقب ملكي، شن بيكون؟","شن الشيء اللي لو تكلم بيشتكي منك؟","اختار أغنية وادندنها بصوت مذيع أخبار!"
+wish:{name:"أمنيات وأحلام",icon:"🌠",emoji:"✨",items:[
+"لو عندك أمنية واحدة تتحقق اليوم، شن بتكون؟","شن مدينة تتمنى تزورها وليش؟","كيف تتخيل يومك المثالي بعد خمس سنوات؟","شن مهارة نفسك تتعلمها لكن مأجلها؟","لو عندك إجازة أسبوع مدفوعة، كيف تقضيها؟","شن مشروع صغير تتمنى تبدأه؟","لو تقدر تعيش سنة في أي بلد، وين تختار؟","شن حلم من طفولتك ما زال في بالك؟","شن حاجة تتمنى تشتريها أول ما تسمح الظروف؟","لو تقدر تتقن لغة جديدة، شن تختار؟","شن عادة تتمنى تبدأها من بكرة؟","شن تجربة ودك تعيشها مرة في حياتك؟","لو نقدروا نسافروا بكرة، شن أول وجهة تختارها؟","شن أمنية تخص راحة بالك؟","شن إنجاز تحب تحققه قبل نهاية السنة؟","لو عندك بيت أحلام، شن أهم غرفة أو مكان فيه؟","شن شخص تتمنى تقابله وتتكلم معاه؟","لو جاك يوم كامل من غير هاتف، كيف تستغله؟","شن شيء تتمنى تجربه مع الشخص اللي معاك؟","لو تقدر ترجع لوقت في حياتك وتعيش يوم واحد، أي يوم تختار؟","شن أكثر شيء تتمنى يتغير للأحسن في العالم؟","شن هدية بسيطة تتمنى تجيك من غير مناسبة؟","لو تفتح مشروع أحلامك، شن تسميه؟","شن وعد تحب تعطيه لنفسك من اليوم؟","لو أمنياتك عندها رسالة ليك، شن تتوقع تقول؟"
 ]},
-heart:{name:"بيناتنا",emoji:"💞",items:[
-"شن أكثر حاجة تحبها في وجودي؟","شن ذكرى بيناتنا تحب نعيدوها؟","شن تصرف بسيط مني يخليك تبتسم؟","متى حسيت إنك مرتاح معاي؟","شن مكان تتمنى نمشوله مع بعض؟","شن اسم دلع مضحك ممكن تناديني به؟","لو توصف علاقتنا بثلاث كلمات، شن هن؟","شن نشاط جديد تحب نجربوه سوا؟","شن أكثر موقف ضحكنا فيه مع بعض؟","شن حاجة تتمنى نديروها أكثر؟","لو بنخططوا ليوم مثالي مع بعض، كيف يبدأ؟","شن أغنية تذكرك بيا؟","شن أكلة تحب نشاركوك فيها؟","شن صفة فيّ تضحكك بطريقة حلوة؟","شن رسالة قصيرة تحب تسمعها مني توا؟","شن أجمل مفاجأة بسيطة ممكن نديرها لك؟","لو نفتحوا صندوق ذكريات، أول ذكرى نحطوها شن هي؟","شن وعد لطيف نقدروا نتفقوا عليه؟","شن أكثر شيء يخلي الوقت يجري وإحنا مع بعض؟","قول حاجة حلوة للشخص اللي قدامك من قلبك 💗"
+would:{name:"لو خيروك؟",icon:"🤔",emoji:"🎯",items:[
+"تختار رحلة للبحر أسبوع ولا للجبال أسبوع؟","تفضل تعرف المستقبل ولا تقدر تغير قرار واحد من الماضي؟","تعيش من غير موسيقى شهر ولا من غير أفلام شهر؟","تختار عشاء فاخر ولا رحلة مفاجئة؟","تكون تقدر تطير ولا تكون غير مرئي؟","تفضل تضحك طول اليوم ولا تخلي كل اللي حولك يضحكوا؟","تعيش في بيت على البحر ولا في كوخ وسط غابة؟","تختار ذاكرة قوية جداً ولا خيال واسع جداً؟","تقدر تتكلم كل لغات العالم ولا تعزف كل الآلات؟","تفضل تعرف كل أسرار الطبخ ولا كل أسرار التصوير؟","تعيش يومك يعاود نفسه أسبوع ولا تقفز أسبوع للمستقبل؟","تختار قهوة مجانية طول العمر ولا سفر مجاني مرة كل سنة؟","تكون مشهور بسبب موهبتك ولا محبوب بسبب طيبتك؟","تقدر توقف الوقت عشر دقايق ولا ترجع الوقت عشر دقايق؟","تختار سهرة ألعاب ولا سهرة أفلام؟","تفضل مفاجأة حلوة كل أسبوع ولا هدية كبيرة مرة في السنة؟","تعيش في مدينة هادئة ولا مدينة ما تنامش؟","تختار تتعلم الطبخ الاحترافي ولا التصوير الاحترافي؟","تكون عندك حديقة كبيرة ولا مكتبة كبيرة؟","تقدر تفهم الحيوانات ولا تتكلم مع الطيور؟","تختار يوم كامل ضحك ولا يوم كامل مغامرات؟","تسافر بلا خطة ولا تخطط لكل دقيقة؟","تفضل تكون أسرع واحد ولا أذكى واحد في لعبة جماعية؟","تختار تنسى موقف محرج ولا تعيشه مرة ثانية وتصلحه؟","تقدر تاكل أكلة واحدة أسبوع ولا تجرب أكلة جديدة كل يوم؟"
+]},
+fun:{name:"ضحك ومواقف",icon:"😂",emoji:"🤣",items:[
+"لو تلفونك يقدر يشتكي منك، شن أول شكوى بيقولها؟","شن أغرب عذر ممكن تقوله لو وصلت متأخر؟","لو كنت شخصية كرتونية، من بتكون؟","شن أكلة تحبها لكن شكلها ما يشجعش؟","لو قطتك أو كلبك يقدر يتكلم، شن أول سر بيفضحه؟","شن كلمة تقولها كثير من غير ما تنتبه؟","لو حياتك مسلسل، شن عنوان الحلقة اللي عشتها اليوم؟","شن أكثر موقف ضحكت فيه في وقت غلط؟","لو يعطوك لقب ملكي على حسب شخصيتك، شن بيكون؟","شن الشيء اللي تقدر تديره بطريقة غلط كل مرة؟","لو مخك يطلع إشعار توا، شن مكتوب فيه؟","شن أغرب موضة جربتها وندمت؟","لو تفتح مطعم، شن أغرب اسم ممكن تسميه؟","شن أكثر شيء تضيعه وبعدين تلقاه قدامك؟","لو صرت مذيع أخبار ليوم، شن الخبر العاجل اللي بتعلنه؟","شن حيوان يشبه شخصيتك اليوم؟","لو عندك زر يخلي شخص يغني بدل ما يتكلم، من تختار؟","شن موقف بسيط درته وكبرته في راسك؟","لو لازم تختار اسم جديد لنفسك لمدة يوم، شن تختار؟","شن أكثر تعبير وجه يفضحك؟","لو الثلاجة تقدر تحكي، شن بتقول عليك؟","شن أسوأ طبخة ممكن تحاول تديرها؟","لو عندك مساعد شخصي كسول، شن أول مهمة تعطيهاله؟","شن أغرب شيء بحثت عليه في الإنترنت؟","لو ضحكتك لها اسم، شن بتسميها؟"
+]},
+challenge:{name:"تحديات لطيفة",icon:"🎭",emoji:"🎉",items:[
+"قلّد مذيع أخبار وهو يعلن إن آخر قطعة بيتزا اختفت.","امدح الشخص اللي معاك لمدة 15 ثانية من غير ما تكرر كلمة.","مثّل إنك روبوت يحاول يطلب قهوة.","احكي قصة قصيرة جداً فيها: بطاطا، قمر، ونعجة.","غنّي أي أغنية بصوت طفل صغير لمدة 10 ثواني.","اعمل إعلان تلفزيوني لملعقة كأنها اختراع القرن.","قل جملة عادية وكأنك بطل مسلسل تاريخي.","اختار اسم فيلم مضحك عن يومك ومثّل البوستر.","قلّد طريقة مشية بطريق لمدة خمس خطوات.","قول ثلاث حاجات حلوة في المكان اللي أنت فيه.","احكي نكتة بوجه جاد جداً.","مثّل إنك تكلم في مذيع راديو من كوكب ثاني.","اخترع رقصة احتفال مدتها خمس ثواني.","تكلم لمدة 20 ثانية كأنك روبوت آلي.","حاول تقول اسمك بالعكس بسرعة ثلاث مرات.","مثّل مشهد فوزك بجائزة أفضل شخص كسول.","اخترع تحية سرية بيناتكم ونفذوها.","قول جملة رومانسية بصوت مذيع مباراة كرة.","صف الشخص اللي معاك كأنه بطل خارق.","اعمل صوت ثلاثة حيوانات وخلي الثاني يخمّنهم.","احكي عن كوب ماء كأنه أعظم اختراع بشري.","اقرأ آخر رسالة عادية بصوت ممثل درامي (من غير كشف خصوصيات).","اخترع مثل شعبي جديد وفسّره بثقة.","خلي الثاني يختار لك كلمة وتدخلها في جملة مضحكة.","ابتسم 10 ثواني من غير ما تضحك… التحدي أصعب مما تتوقع!"
 ]}
 };
-let mode="truth",deck=[],pos=0;
+const jokes=[
+"واحد مشى للدكتور قاله: كل ما نشرب شاهي عيني توجعني… قاله الدكتور: جرّب تنحي الملعقة من الكاس 😂",
+"واحد بخيل اشترى ساعة ضد الماء… لبسها وهو يعطش باش ما يضيعش وقت وهو يشرب.",
+"واحد سأل صاحبه: شن أخبارك؟ قاله: زي الواي فاي… مرات قوي ومرات ما حدش لاقيني.",
+"مدرس سأل طالب: أعطيني جملة فيها كلمة سكر. قاله: شربت الشاهي. قاله وين السكر؟ قاله ذاب يا أستاذ!",
+"واحد نام متأخر… فاته الحلم 😂",
+"قالك واحد فتح محل ساعات… سماه: دقيقة ونجيك.",
+"واحد كسول جداً حط المنبه بعيد… قام اتصل عليه وقاله سكّر روحك!",
+"مرة طماطم شافت خيار لابس بدلة قالتله: يا سلام، اليوم متأنق ومخلل الجو!",
+"واحد قال لصاحبه: ذاكرتي قوية جداً. قاله: من متى؟ قاله: شن من متى؟",
+"واحد اشترى كتاب كيف تتخلص من التوتر… ضاع منه الكتاب وتوتر أكثر.",
+"قالك واحد دخل امتحان رياضيات وطلع مبسوط… قالهم أخيراً لقيت أسئلة ما تعرفنيش!",
+"واحد سأل صاحبه: تحب المفاجآت؟ قاله: لا. قاله: ممتاز، عندي ليك مفاجأة!",
+"مرة بطاطا قالت للثلاجة: بردتي خاطري… قالتلها: هذا اختصاصي.",
+"واحد حط هاتفه في الشاحن وقاله: اشحن طاقتك الإيجابية يا بطل.",
+"قالك واحد يبي ينقص في الوزن… وقف على الميزان وغمّض عيونه، قال يمكن الرقم يستحي ويتغير.",
+"واحد دخل مطعم قالهم عندكم أكل سريع؟ قالوله إي. قالهم خلوه يجري قدامي!",
+"مرة قلم رصاص زعل… قال خلاص، بنمحي روحي من حياتكم.",
+"واحد قال لصاحبه: أنا نحب النظام. قاله: وريني غرفتك. قاله: النظام عندي في الخيال.",
+"قالك واحد اشترى مخدة ذكية… كل ما ينام تقولله: فكر في مستقبلك!",
+"مرة ساعة قالت لصاحبتها: الوقت يجري. قالتلها: خليه يجري، المهم ما يطلبش مني فلوس.",
+"واحد سأل صاحبه: علاش تضحك وحدك؟ قاله: نحكي مع روحي، والظاهر عندي حس فكاهي.",
+"قالك واحد نسى كلمة السر… قعد يحاول يتذكرها لين نسى علاش فتح الكمبيوتر.",
+"مرة جزرة دخلت سباق… خسرت لأنها كانت بطيئة في التقشير.",
+"واحد قال للدكتور: نبي نعيش 100 سنة. قاله: تدخن؟ قاله لا. تشرب؟ لا. تسهر؟ لا. قاله: وشن تبي تعيش 100 سنة، تبي تعاقب روحك؟",
+"واحد فتح الثلاجة بالليل، لقى الجيلي يرجف… قاله ما تخافش، جاي ناخذ الماء بس!",
+"قالك واحد يبي يوفر كهرباء… قعد في الظلام وقال: هكي نراجع قراراتي.",
+"مرة نملة شافت فيل قالتله: ما شاء الله، عندك مساحة تخزين كبيرة!",
+"واحد قال لصاحبه: أنا نعرف نقرأ الأفكار. قاله: شن نفكر توا؟ قاله: في إنك تختبرني!",
+"قالك واحد اشترى كرسي دوار… كل ما يحتار يدور رأيه.",
+"واحد قال: قررت نبدأ حياة صحية… أول خطوة نمت بكري، لكن صحيت متأخر."
+];
+let category="mix",deck=[],index=0,turn=0,scores=[0,0],names=["اللاعب الأول","اللاعب الثاني"],usedJokes=[];
 const $=id=>document.getElementById(id);
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function show(id){$("home").classList.toggle("hidden",id!=="home");$("game").classList.toggle("hidden",id!=="game")}
-function draw(){let d=bank[mode];$("category").textContent=d.name;$("emoji").textContent=d.emoji;$("question").textContent=deck[pos];$("progress").textContent=(pos+1)+" / "+deck.length;$("fill").style.width=((pos+1)/deck.length*100)+"%";$("note").classList.add("hidden");$("next").textContent=pos===deck.length-1?"نبي نعيدوا القسم 🔁":"السؤال التالي ➜"}
-function start(m){mode=m;deck=shuffle(bank[m].items);pos=0;draw();show("game")}
-document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
-$("next").onclick=()=>{if(pos<deck.length-1){pos++;draw()}else{deck=shuffle(bank[mode].items);pos=0;draw()}};
-$("reveal").onclick=()=>{deck=shuffle(bank[mode].items);pos=0;draw();$("note").classList.remove("hidden")};
-$("homeBtn").onclick=()=>show("home");
+const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function choose(cat){category=cat;names=[$("p1").value.trim()||"اللاعب الأول",$("p2").value.trim()||"اللاعب الثاني"];scores=[0,0];turn=0;let src=cat==="mix"?Object.keys(data).flatMap(k=>data[k].items.map(q=>({q,cat:k}))):data[cat].items.map(q=>({q,cat}));deck=shuffle(src);index=0;$("setup").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");draw()}
+function draw(){if(index>=deck.length){$("game").classList.add("hidden");$("end").classList.remove("hidden");return}let item=deck[index],d=data[item.cat];$("catIcon").textContent=category==="mix"?"🎲":d.icon;$("catName").textContent=category==="mix"?"خلطة فرفشة":d.name;$("qEmoji").textContent=d.emoji;$("qText").textContent=item.q;$("round").textContent="السؤال "+(index+1)+" من "+deck.length;$("progressFill").style.width=(index/deck.length*100)+"%";$("turn").innerHTML="الدور على <b>"+names[turn]+"</b>";$("qHint").textContent="جاوبوا براحتكم… ومسموح التخطي من غير إحراج 💗";$("score1").innerHTML="⭐ "+names[0]+": <b>"+scores[0]+"</b>";$("score2").innerHTML="⭐ "+names[1]+": <b>"+scores[1]+"</b>"}
+function advance(){index++;turn=1-turn;draw()}
+function joke(){let pool=jokes.filter(x=>!usedJokes.includes(x));if(!pool.length)usedJokes=[];let j=shuffle(pool.length?pool:jokes)[0];usedJokes.push(j);$("jokeText").textContent=j;$("jokeBox").classList.remove("hidden")}
+document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.cat)));
+$("startMix").onclick=()=>choose("mix");$("next").onclick=advance;$("skip").onclick=()=>{turn=1-turn;advance()};$("answered").onclick=()=>{scores[turn]++;advance()};$("back").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};$("newJoke").onclick=joke;$("closeJoke").onclick=()=>$("jokeBox").classList.add("hidden");$("again").onclick=()=>choose(category);$("endBack").onclick=()=>{$("end").classList.add("hidden");$("setup").classList.remove("hidden")};
 </script></body></html>
