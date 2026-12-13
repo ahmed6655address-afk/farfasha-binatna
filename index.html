@@ -20,6 +20,15 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{wi
 .footer{text-align:center;color:#9386a5;font-size:.78rem;margin-top:30px;line-height:2}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#fff;color:#35243d;border-radius:99px;box-shadow:0 8px 30px #0005;z-index:5;font-weight:800;animation:pop .2s}@keyframes pop{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @media(max-width:720px){.categories{grid-template-columns:repeat(2,1fr)}.hero{padding:38px 5px 25px}.shell{padding:15px 13px 32px}.game-actions{grid-template-columns:1fr 1fr}.game-actions .btn:last-child{grid-column:span 2}.question-card{min-height:245px}.names{gap:8px}}
 @media(max-width:380px){.categories{gap:8px}.category{padding:12px;min-height:112px}.category strong{font-size:.9rem}.names{grid-template-columns:1fr}.game-actions{grid-template-columns:1fr 1fr}}
+
+.multiplayer{max-width:850px;margin:18px auto 0;border:1px solid #ff9acb44;background:linear-gradient(135deg,#ff7ab211,#a18cff12);border-radius:24px;padding:20px}
+.multiplayer h3{font-family:Changa,sans-serif;margin:0 0 5px;font-size:1.25rem}.multiplayer p{color:var(--muted);font-size:.85rem;line-height:1.8;margin:0 0 14px}
+.mp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mp-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.mp-actions .btn{flex:1;min-width:130px}
+.mp-status{margin-top:12px;padding:11px 13px;border-radius:14px;background:#100d1d88;color:var(--muted);font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
+.mp-status.good{color:#a8f2d8;border:1px solid #8ce8d133}.mp-status.bad{color:#ffb5c8;border:1px solid #ff76ad33}
+.mp-share{display:none;margin-top:10px}.mp-share.show{display:block}.mp-share input{direction:ltr;text-align:left}
+.mp-note{font-size:.75rem!important;margin-top:8px!important}
+@media(max-width:520px){.mp-grid{grid-template-columns:1fr}.multiplayer{padding:16px}.mp-actions{display:grid;grid-template-columns:1fr 1fr}}
 </style></head>
 <body><main class="shell">
 <nav class="nav"><div class="brand"><span class="brandmark">🎉</span><span>فرفشة <span class="gradient">بيناتنا</span></span></div><span class="pill">مساحة للضحك والذكريات 💗</span></nav>
@@ -39,6 +48,17 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{wi
 <button class="category" data-cat="mix" style="--glow:#a18cff"><span class="ico">🎲</span><strong>خلطة فرفشة</strong><small>من كل الأقسام عشوائي</small></button>
 </div>
 <div class="start"><button class="btn primary" id="startMix">🎲 ابدأوا سهرتكم</button></div>
+</section>
+
+<section class="multiplayer" id="multiplayer">
+<h3>💗 العبوا مع بعض… حتى لو كل واحد في مكان</h3>
+<p>واحد ينشئ غرفة، والثاني يفتح رابط الدعوة من واتساب أو إنستغرام. الأسئلة والدور والنقاط تتزامن بين الهاتفين مباشرة.</p>
+<div class="mp-grid"><input class="field" id="sbUrl" inputmode="url" placeholder="رابط مشروع Supabase"><input class="field" id="sbKey" placeholder="مفتاح anon / publishable"></div>
+<div class="mp-actions"><button class="btn primary" id="saveConfig">حفظ الاتصال</button><button class="btn soft" id="createRoom">إنشاء غرفة 💞</button><button class="btn soft" id="joinRoom">دخول برمز</button></div>
+<div class="mp-grid" style="margin-top:10px"><input class="field" id="roomCode" maxlength="12" placeholder="رمز الغرفة"><button class="btn gold" id="copyInvite" disabled>نسخ رابط الدعوة 🔗</button></div>
+<div class="mp-status" id="mpStatus">الاتصال غير مضبوط بعد. احفظوا رابط ومفتاح Supabase مرة واحدة على كل جهاز.</div>
+<div class="mp-share" id="mpShare"><input class="field" id="inviteUrl" readonly aria-label="رابط دعوة الغرفة"></div>
+<p class="mp-note">🔒 لا تحتاجوا حسابات أو أسماء حقيقية. رمز الغرفة خاص؛ لا تنشروه للعامة. بيانات الاتصال تُحفظ على هذا الجهاز فقط.</p>
 </section>
 <section class="panel game hidden" id="game">
 <div class="game-top"><div class="game-label"><span class="cat-icon" id="catIcon">🤫</span><span id="catName">صراحة من القلب</span></div><span class="round" id="round">السؤال 1 من 15</span></div>
@@ -110,10 +130,49 @@ data.jokes={name:"ركن النكت",icon:"🤣",emoji:"😂",items:jokes};
 let category="mix",deck=[],index=0,turn=0,scores=[0,0],names=["اللاعب الأول","اللاعب الثاني"],usedJokes=[];
 const $=id=>document.getElementById(id);
 const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
-function choose(cat){category=cat;names=[$("p1").value.trim()||"اللاعب الأول",$("p2").value.trim()||"اللاعب الثاني"];scores=[0,0];turn=0;let src=cat==="mix"?Object.keys(data).flatMap(k=>data[k].items.map(q=>({q,cat:k}))):data[cat].items.map(q=>({q,cat}));deck=shuffle(src);index=0;$("setup").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");draw()}
+function choose(cat){category=cat;names=[$("p1").value.trim()||"اللاعب الأول",$("p2").value.trim()||"اللاعب الثاني"];scores=[0,0];turn=0;let src=cat==="mix"?Object.keys(data).flatMap(k=>data[k].items.map(q=>({q,cat:k}))):data[cat].items.map(q=>({q,cat}));deck=shuffle(src);index=0;$("setup").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");draw();window.farfashaGame?.onStateChange?.()}
 function draw(){if(index>=deck.length){$("game").classList.add("hidden");$("end").classList.remove("hidden");return}let item=deck[index],d=data[item.cat];$("catIcon").textContent=category==="mix"?"🎲":d.icon;$("catName").textContent=category==="mix"?"خلطة فرفشة":d.name;$("qEmoji").textContent=d.emoji;$("qText").textContent=item.q;$("round").textContent="السؤال "+(index+1)+" من "+deck.length;$("progressFill").style.width=(index/deck.length*100)+"%";$("turn").innerHTML="الدور على <b>"+names[turn]+"</b>";$("qHint").textContent="جاوبوا براحتكم… ومسموح التخطي من غير إحراج 💗";$("score1").innerHTML="⭐ "+names[0]+": <b>"+scores[0]+"</b>";$("score2").innerHTML="⭐ "+names[1]+": <b>"+scores[1]+"</b>"}
-function advance(){index++;turn=1-turn;draw()}
+function advance(){index++;turn=1-turn;draw();window.farfashaGame?.onStateChange?.()}
 function joke(){let pool=jokes.filter(x=>!usedJokes.includes(x));if(!pool.length)usedJokes=[];let j=shuffle(pool.length?pool:jokes)[0];usedJokes.push(j);$("jokeText").textContent=j;$("jokeBox").classList.remove("hidden")}
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.cat)));
 $("startMix").onclick=()=>choose("mix");$("next").onclick=advance;$("skip").onclick=advance;$("answered").onclick=()=>{scores[turn]++;advance()};$("back").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};$("newJoke").onclick=joke;$("closeJoke").onclick=()=>$("jokeBox").classList.add("hidden");$("again").onclick=()=>choose(category);$("endBack").onclick=()=>{$("end").classList.add("hidden");$("setup").classList.remove("hidden")};
+
+window.farfashaGame={
+getState:()=>({category,deck,index,turn,scores:[...scores],names:[...names],usedJokes:[...usedJokes],running:!$("game").classList.contains("hidden")}),
+setState:s=>{category=s.category||"mix";deck=Array.isArray(s.deck)?s.deck:[];index=Number(s.index)||0;turn=Number(s.turn)||0;scores=Array.isArray(s.scores)?s.scores:[0,0];names=Array.isArray(s.names)?s.names:["اللاعب الأول","اللاعب الثاني"];usedJokes=Array.isArray(s.usedJokes)?s.usedJokes:[];if(s.running){$("setup").classList.add("hidden");$("end").classList.add("hidden");$("game").classList.remove("hidden");draw()}else{$("game").classList.add("hidden");$("setup").classList.remove("hidden")}},
+start:cat=>choose(cat),next:()=>advance(),answer:()=>{scores[turn]++;advance()},skip:()=>advance(),onStateChange:null
+};</script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const el=id=>document.getElementById(id), status=el("mpStatus");
+let client=null,channel=null,isHost=false,room="",connected=false,applying=false;
+const say=(m,k="")=>{status.textContent=m;status.className="mp-status"+(k?" "+k:"")};
+const cfg=()=>({url:el("sbUrl").value.trim().replace(/\/+$/,""),key:el("sbKey").value.trim()});
+function load(){try{const c=JSON.parse(localStorage.getItem("farfasha-supabase")||"{}");el("sbUrl").value=c.url||"";el("sbKey").value=c.key||""}catch{}}
+function save(){const c=cfg();if(!/^https:\/\/[\w.-]+\.supabase\.co$/.test(c.url)||!c.key){say("تأكد من رابط Supabase ومفتاح anon / publishable.","bad");return false}localStorage.setItem("farfasha-supabase",JSON.stringify(c));return true}
+function makeClient(){if(!save())return null;const c=cfg();client=createClient(c.url,c.key,{realtime:{params:{eventsPerSecond:10}}});return client}
+function newCode(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",b=crypto.getRandomValues(new Uint8Array(10));return [...b].map(x=>chars[x%chars.length]).join("")}
+function invite(){const u=new URL(location.href);u.searchParams.set("room",room);return u.toString()}
+function showInvite(){el("inviteUrl").value=invite();el("mpShare").classList.add("show");el("copyInvite").disabled=false;el("roomCode").value=room}
+async function broadcast(){if(channel&&isHost&&!applying)await channel.send({type:"broadcast",event:"game_state",payload:window.farfashaGame.getState()})}
+async function connect(code,host){
+if(!client&&!makeClient())return;
+if(channel){try{await channel.unsubscribe()}catch{}}
+room=code;isHost=host;connected=false;
+const ch=client.channel("farfasha-room-"+room,{config:{broadcast:{self:false},presence:{key:crypto.randomUUID()}}});channel=ch;
+ch.on("broadcast",{event:"game_state"},({payload})=>{if(!isHost&&payload){applying=true;window.farfashaGame.setState(payload);applying=false;say("متصلين مع بعض 💗 الأسئلة والدور والنقاط تتحدث تلقائياً.","good")}});
+ch.on("broadcast",{event:"player_action"},({payload})=>{if(isHost&&payload){if(payload.action==="answer")window.farfashaGame.answer();else window.farfashaGame.skip()}});
+ch.on("broadcast",{event:"request_state"},()=>{if(isHost)broadcast()});
+ch.on("presence",{event:"sync"},()=>{if(isHost)broadcast();const n=Object.keys(ch.presenceState()).length;say("الغرفة "+room+" — متصلون: "+n+"/2. "+(n>=2?"جاهزين للوناسة!":"ابعث رابط الدعوة للطرف الثاني."),"good")});
+ch.subscribe(async state=>{if(state==="SUBSCRIBED"){connected=true;await ch.track({joined_at:new Date().toISOString(),role:isHost?"host":"guest"});showInvite();if(isHost){say("غرفتك جاهزة 💗 ابعث الرابط لها. ابدأ الجولة من الأقسام بعد ما تدخل.","good");broadcast()}else{say("دخلت الغرفة! نستنى صاحب الغرفة يبدأ الجولة…","good");setTimeout(()=>ch.send({type:"broadcast",event:"request_state",payload:{}}),500)}}else if(["CHANNEL_ERROR","TIMED_OUT","CLOSED"].includes(state)){connected=false;say("تعذر الاتصال بالغرفة. راجع إعدادات Supabase والإنترنت ثم حاول مرة ثانية.","bad")}});
+}
+el("saveConfig").onclick=()=>{if(save())say("تم حفظ الاتصال على هذا الجهاز. كرر الخطوة على هاتف الطرف الثاني.","good")};
+el("createRoom").onclick=()=>connect(newCode(),true);
+el("joinRoom").onclick=()=>{const c=el("roomCode").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{10}$/.test(c)){say("اكتب رمز الغرفة المكوّن من 10 أحرف وأرقام.","bad");return}connect(c,false)};
+el("copyInvite").onclick=async()=>{try{await navigator.clipboard.writeText(invite());say("تم نسخ رابط الدعوة. ابعته لها على واتساب أو إنستغرام 💗","good")}catch{el("inviteUrl").focus();el("inviteUrl").select();say("انسخ الرابط الظاهر بالضغط المطوّل عليه.","good")}};
+window.farfashaGame.onStateChange=broadcast;
+load();
+const incoming=new URLSearchParams(location.search).get("room");if(incoming){el("roomCode").value=incoming.toUpperCase();say("وصلك رابط دعوة 💗 اضغط «دخول برمز» بعد ضبط الاتصال.","good")}
+el("game").addEventListener("click",e=>{if(isHost||!connected)return;const id=e.target.closest("button")?.id;if(["answered","skip","next"].includes(id)){e.preventDefault();e.stopImmediatePropagation();channel.send({type:"broadcast",event:"player_action",payload:{action:id==="answered"?"answer":"skip"}})}},true);
+addEventListener("beforeunload",()=>{if(channel)channel.unsubscribe()});
 </script></body></html>
