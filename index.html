@@ -52,13 +52,13 @@ button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.shell{wi
 
 <section class="multiplayer" id="multiplayer">
 <h3>💗 العبوا مع بعض… حتى لو كل واحد في مكان</h3>
-<p>واحد ينشئ غرفة، والثاني يفتح رابط الدعوة من واتساب أو إنستغرام. الأسئلة والدور والنقاط تتزامن بين الهاتفين مباشرة.</p>
-<div class="mp-grid"><input class="field" id="sbUrl" inputmode="url" placeholder="رابط مشروع Supabase"><input class="field" id="sbKey" placeholder="مفتاح anon / publishable"></div>
-<div class="mp-actions"><button class="btn primary" id="saveConfig">حفظ الاتصال</button><button class="btn soft" id="createRoom">إنشاء غرفة 💞</button><button class="btn soft" id="joinRoom">دخول برمز</button></div>
+<p>اضغطوا «إنشاء غرفة» من هاتف واحد، ثم ابعثوا رابط الدعوة للطرف الثاني. الاتصال يُضبط تلقائياً 💗</p>
+<div class="mp-grid" hidden><input class="field" id="sbUrl" inputmode="url"><input class="field" id="sbKey"></div>
+<div class="mp-actions"><button class="btn primary" id="createRoom">إنشاء غرفة 💞</button><button class="btn soft" id="joinRoom">دخول برمز</button></div>
 <div class="mp-grid" style="margin-top:10px"><input class="field" id="roomCode" maxlength="12" placeholder="رمز الغرفة"><button class="btn gold" id="copyInvite" disabled>نسخ رابط الدعوة 🔗</button></div>
-<div class="mp-status" id="mpStatus">الاتصال غير مضبوط بعد. احفظوا رابط ومفتاح Supabase مرة واحدة على كل جهاز.</div>
+<div class="mp-status" id="mpStatus">جاهزين للفرفشة؟ أنشئوا غرفة وابعثوا رابط الدعوة 💗</div>
 <div class="mp-share" id="mpShare"><input class="field" id="inviteUrl" readonly aria-label="رابط دعوة الغرفة"></div>
-<p class="mp-note">🔒 لا تحتاجوا حسابات أو أسماء حقيقية. رمز الغرفة خاص؛ لا تنشروه للعامة. بيانات الاتصال تُحفظ على هذا الجهاز فقط.</p>
+<p class="mp-note">🔒 لا تحتاجوا حسابات أو إعدادات. رابط الدعوة خاص بيناتكم 💗</p>
 </section>
 <section class="panel game hidden" id="game">
 <div class="game-top"><div class="game-label"><span class="cat-icon" id="catIcon">🤫</span><span id="catName">صراحة من القلب</span></div><span class="round" id="round">السؤال 1 من 15</span></div>
@@ -169,13 +169,12 @@ ch.on("broadcast",{event:"request_state"},()=>{if(isHost)broadcast()});
 ch.on("presence",{event:"sync"},()=>{if(isHost)broadcast();const n=Object.keys(ch.presenceState()).length;say("الغرفة "+room+" — متصلون: "+n+"/2. "+(n>=2?"جاهزين للوناسة!":"ابعث رابط الدعوة للطرف الثاني."),"good")});
 ch.subscribe(async state=>{if(state==="SUBSCRIBED"){connected=true;await ch.track({joined_at:new Date().toISOString(),role:isHost?"host":"guest"});showInvite();if(isHost){say("غرفتك جاهزة 💗 ابعث الرابط لها. ابدأ الجولة من الأقسام بعد ما تدخل.","good");broadcast()}else{say("دخلت الغرفة! نستنى صاحب الغرفة يبدأ الجولة…","good");setTimeout(()=>ch.send({type:"broadcast",event:"request_state",payload:{}}),500)}}else if(["CHANNEL_ERROR","TIMED_OUT","CLOSED"].includes(state)){connected=false;say("تعذر الاتصال بالغرفة. راجع إعدادات Supabase والإنترنت ثم حاول مرة ثانية.","bad")}});
 }
-el("saveConfig").onclick=()=>{if(save())say("تم حفظ الاتصال على هذا الجهاز. كرر الخطوة على هاتف الطرف الثاني.","good")};
 el("createRoom").onclick=()=>connect(newCode(),true);
 el("joinRoom").onclick=()=>{const c=el("roomCode").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{10}$/.test(c)){say("اكتب رمز الغرفة المكوّن من 10 أحرف وأرقام.","bad");return}connect(c,false)};
 el("copyInvite").onclick=async()=>{try{await navigator.clipboard.writeText(invite());say("تم نسخ رابط الدعوة. ابعته لها على واتساب أو إنستغرام 💗","good")}catch{el("inviteUrl").focus();el("inviteUrl").select();say("انسخ الرابط الظاهر بالضغط المطوّل عليه.","good")}};
 window.farfashaGame.onStateChange=broadcast;
 load();
-const incoming=new URLSearchParams(location.search).get("room");if(incoming){el("roomCode").value=incoming.toUpperCase();say("وصلك رابط دعوة 💗 اضغط «دخول برمز» بعد ضبط الاتصال.","good")}
+const incoming=new URLSearchParams(location.search).get("room");if(incoming){el("roomCode").value=incoming.toUpperCase();say("وصلتك دعوة 💗 نحاول ندخلك للغرفة…","good");connect(incoming.toUpperCase(),false)}
 el("game").addEventListener("click",e=>{if(isHost||!connected)return;const id=e.target.closest("button")?.id;if(["answered","skip","next"].includes(id)){e.preventDefault();e.stopImmediatePropagation();channel.send({type:"broadcast",event:"player_action",payload:{action:id==="answered"?"answer":"skip"}})}},true);
 addEventListener("beforeunload",()=>{if(channel)channel.unsubscribe()});
 </script></body></html>
