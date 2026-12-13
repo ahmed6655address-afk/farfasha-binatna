@@ -39,7 +39,7 @@
 <div class="question"><div class="qicon" id="emoji">💭</div><div class="qtext" id="question"></div><div class="qsub">اختاري إجابة أو اكتبي بطريقتك، مافيش إجابة غلط.</div></div>
 <div id="options" class="options"></div><button class="btn soft wide" id="reshuffle" type="button">🔄 اقتراحات أخرى</button>
 <label class="answerlabel" for="custom">أو اكتبي إجابتك الخاصة ✍️</label><textarea id="custom" rows="3" placeholder="اكتبي اللي في بالك بكل راحتك…"></textarea>
-<div class="actions"><button class="btn soft" id="skip">تخطي السؤال</button><button class="btn gold" id="react">💗 كلمة حلوة</button><button class="btn primary" id="next">التالي ←</button></div>
+<div class="actions"><button class="btn soft" id="home" type="button">⌂ الرئيسية</button><button class="btn soft" id="skip">تخطي السؤال</button><button class="btn gold" id="react">💗 كلمة حلوة</button><button class="btn primary" id="next">التالي ←</button></div>
 <div id="reaction" class="reaction hidden"></div>
 </section>
 <footer class="footer">صُنعت بحب عشان تكون سهرتكم ألطف 💗</footer>
@@ -63,9 +63,32 @@ whatif:["نختار اللي يريح قلبي وعقلي.","يعتمد على �
 fun:["أكيد بنضحك ونحاول! 😂","نختار أسهل حل ونبدع فيه.","هذا تحدي؟ قبلت! 😄","نحتاج دقيقة نفكر… وبعدها ننفذ!","غالباً بنضحك قبل ما نبدأ.","نبي نشوفك تديرها الأول! 😂","نقبل التحدي بشرط ما تضحكش عليّ.","نختار عقوبة مضحكة وخفيفة.","خلينا نديروا قرعة ونشوفوا.","أنا جاهز للمنافسة!","لو فشلت نعيدها مرة ثانية.","المهم نضحكوا وننبسطوا."],
 mix:["بالنسبة لي، أهم شيء هو الاهتمام والتقدير.","نحب الصراحة والوضوح من غير قسوة.","يفرق معاي الفعل أكثر من الكلام.","ما عنديش إجابة ثابتة؛ حسب الموقف.","نختار اللي يخلينا مرتاحين ومبسوطين.","التفاهم يسهّل أي موضوع.","نحب البساطة والضحك من القلب.","كل تجربة حلوة تزيدنا قرب.","نسمع وجهة نظرك وبعدها نقرر.","الأهم نكونوا على طبيعتنا.","نحب نتعلم حاجة جديدة كل يوم.","خلينا نجرب ونشوفوا شن يصير."]
 };
-function suggestionsFor(){const pool=[...(suggestionSets[cat]||suggestionSets.mix)];const picked=[];while(pool.length&&picked.length<4){const i=Math.floor(Math.random()*pool.length);picked.push(pool.splice(i,1)[0])}return picked}
-function renderSuggestions(){selected="";$("custom").value="";$("options").innerHTML="";suggestionsFor().forEach(s=>{const b=document.createElement("button");b.className="option";b.textContent=s;b.onclick=()=>{selected=s;[...$("options").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("custom").value=s};$("options").appendChild(b)})}
-function suggestionsFor(){return shuffle(suggestionSets[cat]||suggestionSets.mix).slice(0,4)}
+let lastSuggestionSignature="";
+const questionSuggestionRules=[
+[/أكل|أكلة|قهوة|مشروب|طبخ|طعام/,["نختار أكلة نحبها ونشاركها مع بعض.","نحب نجرب مطعم أو وصفة جديدة.","الأكل البسيط مع الصحبة الحلوة يكفيني.","نختار حاجة تذكرني بطفولتي.","نحب نجهزها في البيت على مزاجي.","يعتمد على الوقت والمزاج."]],
+[/هدية|هدايا|مفاجأة|مناسبات|احتفال/,["رسالة مكتوبة من القلب.","هدية بسيطة لكن مختارة بعناية.","وقت جميل نقضوه مع بعض.","مفاجأة مرتبطة بذكرى بيناتنا.","وردة أو تفصيلة صغيرة تفرحني.","الأهم نية الشخص واهتمامه."]],
+[/مكان|بيت|منزل|سفر|نسافر|مدينة|عطلة|إجازة/,["مكان هادي وقريب من الطبيعة.","مكان جديد نكتشفوه مع بعض.","قعدة دافية في البيت تكفيني.","نختار مكان فيه ذكريات حلوة.","نحب البحر والهواء الطلق.","حسب الجو والرفقة."]],
+[/زعل|غضب|متضايق|مشكلة|خلاف|نختلف|اعتذار/,["نهدأ شوية وبعدها نحكوا بصراحة.","نسمع بعض من غير مقاطعة.","نعتذر بوضوح ونصلح التصرف.","نبحثوا عن حل يرضي الطرفين.","نحتاج احتواء قبل أي نصيحة.","المهم ما نخلوش الزعل يطول."]],
+[/حب|اهتمام|مشاعر|أمان|ثقة|تقدير|احترام|يعبر/,["الأفعال الصادقة أهم عندي.","الكلام الحلو في وقته يفرق.","الثقة والاحترام أساس العلاقة.","الاهتمام بالتفاصيل الصغيرة.","الوجود وقت الحاجة هو الأهم.","الصراحة والوضوح يريحوني."]],
+[/زوج|زواج|شريك|مستقبل|بيتكم|مسؤوليات|عائلة/,["نبنوا حياتنا بالتفاهم خطوة خطوة.","نتقاسموا المسؤوليات بعدل.","ندعموا أحلام بعض.","نحافظوا على الاحترام مهما صار.","نخططوا للمستقبل كفريق.","الراحة والمودة أهم شيء."]],
+[/ضحك|مضحك|لقب|إيموجي|تحدي|مثّلي|قلّد|فيلم/,["أكيد بنضحك قبل ما نكمل! 😂","نقبل التحدي وبكل حماس.","نختار إجابة عفوية ومضحكة.","خلينا نبدعوا في الفكرة.","نبي نشوف الطرف الثاني يبدأ أول!","المهم ننبسطوا من غير إحراج."]],
+[/وقت فراغ|هواية|تتعلمي|نشاط|يوم كامل/,["نحب نجرب حاجة جديدة.","نختار نشاط يخليني نرتاح.","نقضي وقت مع ناس نحبهم.","نتعلم مهارة أو هواية.","نخصص وقت لنفسي.","نخلي اليوم عفوي حسب المزاج."]],
+[/صفة|شخصية|نفسك|تحبي في نفسك/,["نحب إني صريحة وواضحة.","نعتز بطيبة قلبي.","نحب إصراري وقت نحدد هدف.","نحاول ديماً نطور من نفسي.","نحب روحي المرحة.","كل شخص فيه حاجات حلوة ومميزة."]],
+[/رسالة|كلمة|تسمعي|تسمع|تحكي|يسمعك/,["نبي حد يسمعني باهتمام.","كلمة تطمني وتفهمني تكفيني.","نحب الكلام الصريح والهادي.","نفضل رسالة بسيطة من القلب.","نبي مساحة نحكي فيها براحتى.","السؤال الصادق يفرق معاي."]]
+];
+function suggestionsFor(){
+ const q=items[idx]||"";
+ const rule=questionSuggestionRules.find(([re])=>re.test(q));
+ const base=rule?rule[1]:(suggestionSets[cat]||suggestionSets.mix);
+ let picked=shuffle(base).slice(0,4),signature=picked.slice().sort().join("|"),tries=0;
+ while(signature===lastSuggestionSignature&&tries++<8){picked=shuffle(base).slice(0,4);signature=picked.slice().sort().join("|")}
+ lastSuggestionSignature=signature;return picked;
+}
+function renderSuggestions(){
+ selected="";$("custom").value="";$("options").innerHTML="";
+ suggestionsFor().forEach(s=>{const b=document.createElement("button");b.className="option";b.textContent=s;b.onclick=()=>{selected=s;[...$("options").children].forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("custom").value=s};$("options").appendChild(b)});
+}
+
 const sweet=["تذكير صغير: وجودك يقدر يخلّي اليوم العادي أجمل. 💗","قولوا لبعض حاجة واحدة تقدّروها في بعض، حتى لو بسيطة.","ابتسامة للطرف الثاني… ترى تستاهلوا لحظة حلوة. 🌷","رسالة اليوم: أنا نسمعك، ونبي نفهمك، مش نحكم عليك. 🫶","تحدي لطيف: كل واحد يقول ذكرى حلوة يتمنى يعاود يعيشها."];
 let cat="mix",items=[],idx=0,turn=0,selected="",answers=[],names=["الأول","الثاني"];
 let chosenCat="mix";
@@ -83,7 +106,7 @@ document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()
   b.style.background="#ff83b526";
   $("start").textContent="ابدأوا جولة "+b.querySelector("b").textContent+" 🎉";
 }));
-$("start").onclick=()=>start(chosenCat);$("reshuffle").onclick=renderSuggestions;$("next").onclick=advance;$("skip").onclick=advance;$("react").onclick=()=>{$("reaction").textContent=shuffle(sweet)[0];$("reaction").classList.remove("hidden")};
+$("start").onclick=()=>start(chosenCat);$("reshuffle").onclick=renderSuggestions;$("home").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden");$("reaction").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"})};$("next").onclick=advance;$("skip").onclick=advance;$("react").onclick=()=>{$("reaction").textContent=shuffle(sweet)[0];$("reaction").classList.remove("hidden")};
 </script>
 <script type="module">
 const $=id=>document.getElementById(id),say=(s)=>$("roomStatus").textContent=s;
@@ -93,7 +116,7 @@ async function setup(){if(!client){const m=await import("https://esm.sh/@supabas
 function code(){const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let out="";const a=crypto.getRandomValues(new Uint8Array(12));for(const n of a)out+=chars[n%chars.length];return out}
 function stopHandshake(){if(helloTimer){clearInterval(helloTimer);helloTimer=null}if(handshakeTimer){clearTimeout(handshakeTimer);handshakeTimer=null}}
 async function sendHello(){if(ready&&channel&&!paired){try{await channel.send({type:"broadcast",event:"hello",payload:{sentAt:Date.now()}})}catch(e){console.warn("Room hello failed",e)}}}
-async function connect(c,isHost){try{stopHandshake();say("جاري الاتصال بالغرفة…");$("copy").disabled=true;$("inviteWrap").classList.add("hidden");await setup();if(channel)await channel.unsubscribe();room=c;host=isHost;ready=false;paired=false;channel=client.channel("farfasha-"+room,{config:{broadcast:{self:false}}});channel.on("broadcast",{event:"hello"},async()=>{if(host&&ready){try{await channel.send({type:"broadcast",event:"welcome",payload:window.farfashaGetState?.()});say("تم ربط الهاتف الآخر بالغرفة 💗")}catch(e){say("وصل طلب الانضمام لكن تعذر إرسال بيانات الجولة.")}}});channel.on("broadcast",{event:"welcome"},({payload})=>{paired=true;stopHandshake();if(payload)window.farfashaSetState?.(payload);say("تم الربط بين الهاتفين بنجاح 💗")});channel.on("broadcast",{event:"state"},({payload})=>{if(payload){window.farfashaSetState?.(payload);say("الغرفة متصلة، وتم تحديث الجولة بين الهاتفين 💗")}});channel.subscribe(state=>{if(state==="SUBSCRIBED"){ready=true;$("code").value=room;const link=new URL(location.href);link.searchParams.set("room",room);$("invite").value=link.href;$("inviteWrap").classList.remove("hidden");$("copy").disabled=false;if(isHost){say("الغرفة جاهزة. أرسلي الرابط للطرف الثاني وانتظري انضمامه 💗")}else{say("اتصلتِ بالخدمة، نتحقق الآن من وجود الهاتف الأول…");sendHello();helloTimer=setInterval(sendHello,1800);handshakeTimer=setTimeout(()=>{if(!paired)say("لم نعثر على الهاتف الأول بعد. تأكدا أنكما تستخدمان الرابط نفسه وأن صفحة الهاتف الأول مفتوحة.")},20000)}}else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED"){stopHandshake();say("تعذر الاتصال بخدمة الغرف. تحققي من الإنترنت وإعدادات Supabase Realtime ثم أعيدي المحاولة.");ready=false;paired=false}})}catch(e){stopHandshake();say("تعذر تشغيل الاتصال: "+(e.message||"خطأ غير معروف")+". حدّثي الصفحة وحاولي مجدداً.");ready=false;paired=false}}
+async function connect(c,isHost){try{stopHandshake();say("جاري الاتصال بالغرفة…");$("copy").disabled=true;$("inviteWrap").classList.add("hidden");await setup();if(channel)await channel.unsubscribe();room=c;host=isHost;ready=false;paired=false;channel=client.channel("farfasha-"+room,{config:{broadcast:{self:false}}});channel.on("broadcast",{event:"hello"},async()=>{if(host&&ready){try{const result=await channel.send({type:"broadcast",event:"welcome",payload:window.farfashaGetState?.()});say(result==="ok"?"وصل طلب الهاتف الثاني؛ ننتظر تأكيد استلامه…":"تعذر تأكيد إرسال بيانات الغرفة، سنعيد المحاولة.");}catch(e){say("وصل طلب الانضمام لكن تعذر إرسال بيانات الجولة.");console.warn(e)}}});channel.on("broadcast",{event:"welcome"},async({payload})=>{if(payload)window.farfashaSetState?.(payload);try{const result=await channel.send({type:"broadcast",event:"ack",payload:{receivedAt:Date.now()}});if(result==="ok"){paired=true;stopHandshake();say("تم الربط بين الهاتفين وتأكيد تبادل البيانات 💗")}else say("استلمنا الجولة، لكن تأكيد الاتصال لم يكتمل بعد.");}catch(e){say("استلمنا الجولة لكن تعذر تأكيد الاتصال.");console.warn(e)}});channel.on("broadcast",{event:"ack"},()=>{if(host){paired=true;stopHandshake();say("تم تأكيد اتصال الهاتفين بنجاح 💗")}});channel.on("broadcast",{event:"state"},({payload})=>{if(payload){window.farfashaSetState?.(payload);say("الغرفة متصلة، وتم تحديث الجولة بين الهاتفين 💗")}});channel.subscribe(state=>{if(state==="SUBSCRIBED"){ready=true;$("code").value=room;const link=new URL(location.href);link.searchParams.set("room",room);$("invite").value=link.href;$("inviteWrap").classList.remove("hidden");$("copy").disabled=false;if(isHost){say("الغرفة جاهزة. أرسلي الرابط للطرف الثاني وانتظري انضمامه 💗")}else{say("اتصلتِ بالخدمة، نتحقق الآن من وجود الهاتف الأول…");sendHello();helloTimer=setInterval(sendHello,1800);handshakeTimer=setTimeout(()=>{if(!paired)say("لم نعثر على الهاتف الأول بعد. تأكدا أنكما تستخدمان الرابط نفسه وأن صفحة الهاتف الأول مفتوحة.")},20000)}}else if(state==="CHANNEL_ERROR"||state==="TIMED_OUT"||state==="CLOSED"){stopHandshake();say("تعذر الاتصال بخدمة الغرف. تحققي من الإنترنت وإعدادات Supabase Realtime ثم أعيدي المحاولة.");ready=false;paired=false}})}catch(e){stopHandshake();say("تعذر تشغيل الاتصال: "+(e.message||"خطأ غير معروف")+". حدّثي الصفحة وحاولي مجدداً.");ready=false;paired=false}}
 $("create").onclick=()=>connect(code(),true);
 $("join").onclick=()=>{let c=$("code").value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{12}$/.test(c)){say("اكتبي رمز الدعوة المكوّن من 12 حرفاً كما وصلك.");return}connect(c,false)};
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("invite").value);say("تم نسخ رابط الدعوة. ابعتيه على واتساب 💗")}catch{ $("invite").select();say("اضغطي مطولاً على الرابط وانسخيه.")}};
