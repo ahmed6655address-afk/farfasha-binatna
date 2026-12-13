@@ -106,6 +106,7 @@ const jokes=[
 "قالك واحد اشترى كرسي دوار… كل ما يحتار يدور رأيه.",
 "واحد قال: قررت نبدأ حياة صحية… أول خطوة نمت بكري، لكن صحيت متأخر."
 ];
+data.jokes={name:"ركن النكت",icon:"🤣",emoji:"😂",items:jokes};
 let category="mix",deck=[],index=0,turn=0,scores=[0,0],names=["اللاعب الأول","اللاعب الثاني"],usedJokes=[];
 const $=id=>document.getElementById(id);
 const shuffle=a=>{let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
@@ -114,5 +115,5 @@ function draw(){if(index>=deck.length){$("game").classList.add("hidden");$("end"
 function advance(){index++;turn=1-turn;draw()}
 function joke(){let pool=jokes.filter(x=>!usedJokes.includes(x));if(!pool.length)usedJokes=[];let j=shuffle(pool.length?pool:jokes)[0];usedJokes.push(j);$("jokeText").textContent=j;$("jokeBox").classList.remove("hidden")}
 document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.cat)));
-$("startMix").onclick=()=>choose("mix");$("next").onclick=advance;$("skip").onclick=()=>{turn=1-turn;advance()};$("answered").onclick=()=>{scores[turn]++;advance()};$("back").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};$("newJoke").onclick=joke;$("closeJoke").onclick=()=>$("jokeBox").classList.add("hidden");$("again").onclick=()=>choose(category);$("endBack").onclick=()=>{$("end").classList.add("hidden");$("setup").classList.remove("hidden")};
+$("startMix").onclick=()=>choose("mix");$("next").onclick=advance;$("skip").onclick=advance;$("answered").onclick=()=>{scores[turn]++;advance()};$("back").onclick=()=>{$("game").classList.add("hidden");$("setup").classList.remove("hidden")};$("newJoke").onclick=joke;$("closeJoke").onclick=()=>$("jokeBox").classList.add("hidden");$("again").onclick=()=>choose(category);$("endBack").onclick=()=>{$("end").classList.add("hidden");$("setup").classList.remove("hidden")};
 </script></body></html>
